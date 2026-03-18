@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pranavi Lokhande — Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;
+  --bg2:#12121a;
+  --bg3:#1a1a26;
+  --accent:#c8f0d8;
+  --accent2:#7edba0;
+  --text:#f0ede8;
+  --muted:#888a90;
+  --border:#2a2a3a;
+  --card:#14141e;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--accent);letter-spacing:0.02em}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{display:inline-flex;align-items:center;gap:0.4rem;padding:0.55rem 1.2rem;border-radius:100px;font-size:0.8rem;font-weight:500;background:var(--accent);color:#0a0a0f;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--accent2)}
+
+/* HERO */
+.hero{min-height:93vh;display:flex;flex-direction:column;justify-content:center;padding:5rem 3rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:700px;height:700px;background:radial-gradient(circle,rgba(126,219,160,0.07) 0%,transparent 68%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-120px;left:0;width:400px;height:400px;background:radial-gradient(circle,rgba(200,240,216,0.03) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:0.73rem;color:var(--accent2);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.75rem;display:flex;align-items:center;gap:0.8rem}
+.hero-eyebrow::before{content:'';display:inline-block;width:36px;height:1px;background:var(--accent2)}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(3rem,7.5vw,6.5rem);line-height:1.03;font-weight:400;margin-bottom:2rem;letter-spacing:-0.01em}
+.hero h1 em{font-style:italic;color:var(--accent2)}
+.hero-bio{max-width:580px;font-size:1.02rem;color:var(--muted);line-height:1.85;margin-bottom:2.5rem}
+.hero-bio strong{color:var(--text);font-weight:500}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.72rem 1.6rem;border-radius:100px;font-size:0.85rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.2s;letter-spacing:0.03em}
+.btn-primary{background:var(--accent);color:#0a0a0f;border:1px solid var(--accent)}
+.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-badges{display:flex;flex-wrap:wrap;gap:0.6rem}
+.hero-badge{background:var(--bg3);border:1px solid var(--border);border-radius:100px;padding:0.35rem 0.9rem;font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace}
+
+/* DIVIDER LABEL */
+.section-label{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--accent2);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;display:flex;align-items:center;gap:0.75rem}
+.section-label::before{content:'';display:inline-block;width:26px;height:1px;background:var(--accent2)}
+
+/* EXPERIENCE */
+.exp-section{padding:5rem 3rem;background:var(--bg2);border-top:1px solid var(--border)}
+.exp-grid{display:grid;gap:1.5rem}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:border-color 0.3s}
+.exp-card:hover{border-color:rgba(126,219,160,0.35)}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.5rem;flex-wrap:wrap}
+.exp-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--text)}
+.exp-date{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);white-space:nowrap;margin-top:0.2rem}
+.exp-company{font-size:0.85rem;color:var(--accent2);margin-bottom:1rem;font-weight:500}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.exp-bullets li{font-size:0.88rem;color:var(--muted);line-height:1.75;padding-left:1.2rem;position:relative}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--accent2);font-size:0.8rem}
+.exp-tag{display:inline-block;background:rgba(126,219,160,0.08);color:var(--accent2);border:1px solid rgba(126,219,160,0.18);border-radius:100px;font-size:0.68rem;padding:0.2rem 0.65rem;margin-right:0.4rem;margin-bottom:0.4rem;font-family:'DM Mono',monospace}
+
+/* SKILLS */
+.skills-section{padding:5rem 3rem;border-top:1px solid var(--border)}
+.skills-clusters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.skill-cluster{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.skill-cluster-title{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent2);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.skill-tag{background:var(--bg3);border:1px solid var(--border);border-radius:100px;padding:0.35rem 0.85rem;font-size:0.78rem;color:var(--muted);font-family:'DM Mono',monospace}
+
+/* PROJECTS */
+.projects-section{padding:5rem 3rem;background:var(--bg2);border-top:1px solid var(--border)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.3s;text-decoration:none;display:block}
+.project-card:hover{border-color:rgba(126,219,160,0.4);transform:translateY(-5px)}
+.project-card:hover .proj-arrow{transform:translate(3px,-3px)}
+.proj-icon{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,var(--bg3) 0%,var(--bg2) 100%);border-bottom:1px solid var(--border)}
+.proj-body{padding:1.5rem}
+.proj-tag{display:inline-block;background:rgba(126,219,160,0.08);color:var(--accent2);border:1px solid rgba(126,219,160,0.18);border-radius:100px;font-size:0.68rem;padding:0.22rem 0.7rem;margin-bottom:0.8rem;font-family:'DM Mono',monospace;letter-spacing:0.06em}
+.proj-title{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--text);margin-bottom:0.6rem;display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;line-height:1.3}
+.proj-arrow{transition:transform 0.2s;color:var(--accent2);font-size:1rem;flex-shrink:0;margin-top:2px}
+.proj-desc{font-size:0.84rem;color:var(--muted);line-height:1.75}
+.proj-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.proj-date{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted)}
+.proj-result{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent2)}
+
+/* ABOUT */
+.about-section{padding:5rem 3rem;border-top:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start}
+.about-text h2{font-family:'DM Serif Display',serif;font-size:2.6rem;line-height:1.18;margin-bottom:1.5rem;font-weight:400}
+.about-text p{color:var(--muted);line-height:1.9;margin-bottom:1rem;font-size:0.93rem}
+.edu-block{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem}
+.edu-degree{font-size:0.95rem;font-weight:500;color:var(--text);margin-bottom:0.25rem}
+.edu-school{font-size:0.83rem;color:var(--accent2)}
+.edu-date{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin-top:0.3rem}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.25rem}
+.stat-num{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--accent);line-height:1;margin-bottom:0.4rem}
+.stat-label{font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.07em;text-transform:uppercase}
+.certs-block{margin-top:1.5rem;display:flex;flex-direction:column;gap:0.6rem}
+.cert-row{display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0.9rem;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.cert-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);flex-shrink:0}
+.cert-name{font-size:0.8rem;color:var(--muted)}
+
+/* CONTACT */
+.contact-section{padding:5rem 3rem;background:var(--bg2);border-top:1px solid var(--border)}
+.contact-inner{max-width:720px}
+.contact-inner h2{font-family:'DM Serif Display',serif;font-size:3rem;line-height:1.15;margin-bottom:1rem;font-weight:400}
+.contact-inner p{color:var(--muted);margin-bottom:2.5rem;line-height:1.85;font-size:0.95rem}
+.contact-links{display:flex;flex-direction:column}
+.contact-row{display:flex;align-items:center;gap:1.5rem;padding:0.9rem 0;border-bottom:1px solid var(--border)}
+.contact-label{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;min-width:90px;flex-shrink:0}
+.contact-val{color:var(--text);font-size:0.9rem;text-decoration:none;transition:color 0.2s}
+.contact-val:hover{color:var(--accent)}
+
+/* FOOTER */
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer p{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.08em}
+
+@media(max-width:800px){
+  nav{padding:0.9rem 1.5rem}
+  .nav-links{display:none}
+  .hero,.exp-section,.skills-section,.projects-section,.about-section,.contact-section{padding:3.5rem 1.5rem}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  footer{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Pranavi Lokhande</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">Data Scientist &amp; Analyst · Boston, MA</p>
+  <h1>Pranavi<br/><em>Lokhande</em></h1>
+  <p class="hero-bio">
+    M.S. Data Analytics candidate at <strong>Northeastern University</strong> — turning complex datasets into strategic decisions.
+    Specializing in <strong>NLP, predictive modeling, and BI dashboards</strong> across Python, SQL, R, and Tableau.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#experience">View Experience</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/pranavi-lokhande/" target="_blank">LinkedIn ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/Pranavilokhande" target="_blank">GitHub ↗</a>
+  </div>
+  <div class="hero-badges">
+    <span class="hero-badge">Python</span>
+    <span class="hero-badge">SQL · BigQuery · Snowflake</span>
+    <span class="hero-badge">Tableau · Power BI · Looker</span>
+    <span class="hero-badge">NLP · BERT · VADER</span>
+    <span class="hero-badge">AWS · Databricks · GCP</span>
+    <span class="hero-badge">ARIMA · Prophet</span>
+    <span class="hero-badge">R · SAS</span>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-label">Work Experience</p>
+    <div class="exp-grid">
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Data Science Intern</div>
+            <div class="exp-company">MyEdMaster LLC · Remote, USA</div>
+          </div>
+          <div class="exp-date">Feb 2026 – Present</div>
+        </div>
+        <div style="margin-bottom:1rem">
+          <span class="exp-tag">SQL</span><span class="exp-tag">Python</span><span class="exp-tag">Looker</span><span class="exp-tag">KPI Frameworks</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Define and maintain KPI reporting frameworks tracking subscriber engagement and content performance, translating user interaction data into actionable insights for product and content strategy teams.</li>
+          <li>Write efficient SQL queries and build Python analytics pipelines to extract, transform, and analyze user lifecycle data across 1,000+ active sessions, identifying behavioral trends that inform retention and growth decisions.</li>
+          <li>Build and maintain Looker-style dashboards enabling self-service insights for non-technical stakeholders.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Data Engineering Capstone</div>
+            <div class="exp-company">Akamai Technologies (Academic Collaboration) · Remote, USA</div>
+          </div>
+          <div class="exp-date">Sept – Dec 2025</div>
+        </div>
+        <div style="margin-bottom:1rem">
+          <span class="exp-tag">Python</span><span class="exp-tag">MongoDB</span><span class="exp-tag">REST APIs</span><span class="exp-tag">Data Pipelines</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Improved data pipelines and developed analytical datasets using Python, MongoDB, and REST APIs to support real-time reporting and scalable data infrastructure across a distributed network.</li>
+          <li>Partnered with engineering teams to ensure data quality and tracking accuracy, maintaining integrity across all analytical outputs.</li>
+          <li>Presented architecture recommendations in clear documentation, translating complex technical results for both technical and non-technical audiences.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Data Analyst Intern</div>
+            <div class="exp-company">ImEx Cargo International · Boston, MA</div>
+          </div>
+          <div class="exp-date">Apr – Sept 2025</div>
+        </div>
+        <div style="margin-bottom:1rem">
+          <span class="exp-tag">Tableau</span><span class="exp-tag">Power BI</span><span class="exp-tag">Snowflake</span><span class="exp-tag">ARIMA</span><span class="exp-tag">Prophet</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Developed KPI frameworks and maintained 12+ Tableau and Power BI dashboards to monitor operational performance, increasing stakeholder visibility by 35%.</li>
+          <li>Wrote advanced SQL queries across Snowflake and cloud environments to identify trends, variances, and opportunities that drove operational decision-making.</li>
+          <li>Conducted statistical forecasting using ARIMA and Prophet on historical data, improving forecast accuracy by 20% and supporting resource allocation strategy.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Data Analyst</div>
+            <div class="exp-company">Quantum Learning · Mumbai, India</div>
+          </div>
+          <div class="exp-date">Apr 2022 – Oct 2023</div>
+        </div>
+        <div style="margin-bottom:1rem">
+          <span class="exp-tag">SQL</span><span class="exp-tag">Python</span><span class="exp-tag">Tableau</span><span class="exp-tag">Looker</span><span class="exp-tag">CRM</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Analyzed datasets of 10M+ records/month using SQL and Python to identify subscriber behavior patterns and lifecycle trends, translating findings into strategic recommendations for senior management.</li>
+          <li>Built Tableau and Looker-style dashboards with KPI scorecards, synthesizing first-party data into compelling narratives for executive audiences.</li>
+          <li>Conducted audience segmentation and attribution analysis using CRM data and API-driven pipelines to optimize content targeting and identify growth opportunities.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-label">Technical Skills</p>
+    <div class="skills-clusters">
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">Languages &amp; Query</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">R</span>
+          <span class="skill-tag">SAS</span>
+          <span class="skill-tag">BigQuery / GCP</span>
+          <span class="skill-tag">Snowflake</span>
+        </div>
+      </div>
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">BI &amp; Visualization</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Looker Studio</span>
+          <span class="skill-tag">Excel (Advanced)</span>
+          <span class="skill-tag">DAX / Power Query</span>
+        </div>
+      </div>
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">Machine Learning &amp; Stats</div>
+        <div class="skill-tags">
+          <span class="skill-tag">NLP (VADER, BERT)</span>
+          <span class="skill-tag">Regression</span>
+          <span class="skill-tag">Clustering</span>
+          <span class="skill-tag">ARIMA / Prophet</span>
+          <span class="skill-tag">A/B Testing</span>
+          <span class="skill-tag">Scikit-learn</span>
+        </div>
+      </div>
+      <div class="skill-cluster">
+        <div class="skill-cluster-title">Data Engineering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ETL Pipelines</span>
+          <span class="skill-tag">Databricks</span>
+          <span class="skill-tag">AWS S3</span>
+          <span class="skill-tag">Akamai Cloud</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">MongoDB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-label">Projects</p>
+    <div class="projects-grid">
+
+      <a class="project-card" href="https://github.com/Pranavilokhande/NLP-MODEL-/tree/main" target="_blank">
+        <div class="proj-icon">🧠</div>
+        <div class="proj-body">
+          <span class="proj-tag">NLP · Python · Looker</span>
+          <div class="proj-title">AI Sentiment Analysis &amp; Insights Dashboard <span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">Classified 10,000+ feedback records at 92% accuracy using VADER and BERT. Built end-to-end analytics pipelines and dashboards that surfaced subscriber lifecycle insights, improving campaign responsiveness by 25%.</p>
+          <div class="proj-meta">
+            <span class="proj-date">Jul – Dec 2024</span>
+            <span class="proj-result">92% accuracy · 50K+ sessions</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Pranavilokhande/NLP-MODEL-/tree/main" target="_blank">
+        <div class="proj-icon">🏥</div>
+        <div class="proj-body">
+          <span class="proj-tag">Python · MongoDB · GCP · REST API</span>
+          <div class="proj-title">NANDA Multi-Agent Healthcare Registry <span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">Developed analytical datasets and real-time reporting infrastructure using Python, MongoDB, and REST APIs on GCP-equivalent cloud, enabling scalable performance monitoring across a distributed system of 10 agents.</p>
+          <div class="proj-meta">
+            <span class="proj-date">Sept – Dec 2025</span>
+            <span class="proj-result">10-agent distributed system</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Pranavilokhande/R-Studio-" target="_blank">
+        <div class="proj-icon">⚡</div>
+        <div class="proj-body">
+          <span class="proj-tag">Python · Scikit-learn · BigQuery SQL</span>
+          <div class="proj-title">Electric Vehicle Adoption Analysis <span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">Applied K-Means and DBSCAN clustering on a 173,534-record dataset to identify audience segments and adoption trends across 16 variables, producing data-driven recommendations for non-technical audiences.</p>
+          <div class="proj-meta">
+            <span class="proj-date">Mar – Jun 2024</span>
+            <span class="proj-result">173K+ records · 16 variables</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://public.tableau.com/app/profile/pranavi.lokhande/vizzes" target="_blank">
+        <div class="proj-icon">📊</div>
+        <div class="proj-body">
+          <span class="proj-tag">Tableau · Data Visualization</span>
+          <div class="proj-title">Airbnb Market Analysis Dashboard <span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">Unveiled insights into Airbnb pricing, demand, and trends across neighborhoods through interactive Tableau dashboards, empowering data-driven decision-making for stakeholders.</p>
+          <div class="proj-meta">
+            <span class="proj-date">May 2024</span>
+            <span class="proj-result">Interactive Tableau viz</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Pranavilokhande/SQL" target="_blank">
+        <div class="proj-icon">🔍</div>
+        <div class="proj-body">
+          <span class="proj-tag">SQL · Group Project</span>
+          <div class="proj-title">Murder Mystery: SQL Investigation <span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">Collaborative SQL project to investigate a simulated crime dataset — writing complex queries to trace behavioral patterns, eliminate suspects, and identify the culprit through data alone.</p>
+          <div class="proj-meta">
+            <span class="proj-date">Academic Project</span>
+            <span class="proj-result">Advanced SQL querying</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Pranavilokhande/Python-" target="_blank">
+        <div class="proj-icon">📝</div>
+        <div class="proj-body">
+          <span class="proj-tag">Python · Text Classification</span>
+          <div class="proj-title">Text Classification Pipeline <span class="proj-arrow">↗</span></div>
+          <p class="proj-desc">Built a text classification pipeline in Python to identify and evaluate the accuracy of content within a dataset, applying NLP models to distinguish between categories with measurable precision.</p>
+          <div class="proj-meta">
+            <span class="proj-date">Aug 2024</span>
+            <span class="proj-result">NLP classification model</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Data-driven.<br/>Insight-focused.</h2>
+        <p>I'm Pranavi Lokhande, a Data Scientist and Analyst based in Boston, MA, currently completing my M.S. in Data Analytics at Northeastern University (graduating Dec 2025).</p>
+        <p>I specialize in transforming large, complex datasets into clear narratives and strategic decisions — whether that's through NLP pipelines, forecasting models, or interactive BI dashboards built for both technical teams and executive stakeholders.</p>
+        <p>My experience spans startup environments (MyEdMaster), enterprise collaborations (Akamai Technologies), logistics analytics (ImEx Cargo), and EdTech data analysis (Quantum Learning) — giving me a versatile, industry-broad perspective.</p>
+        <div class="edu-block">
+          <div class="edu-card">
+            <div class="edu-degree">M.S. Data Analytics</div>
+            <div class="edu-school">Northeastern University, Boston, MA</div>
+            <div class="edu-date">Jan 2024 – Dec 2025</div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-degree">B.S. Computer Science</div>
+            <div class="edu-school">University of Mumbai, India</div>
+            <div class="edu-date">Jul 2020 – Jun 2023</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">2+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">10M+</div>
+            <div class="stat-label">Records Analyzed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">92%</div>
+            <div class="stat-label">NLP Model Accuracy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">12+</div>
+            <div class="stat-label">Dashboards Built</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem">
+          <div class="skill-cluster-title" style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent2);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem">Certifications</div>
+          <div class="certs-block">
+            <div class="cert-row"><div class="cert-dot"></div><span class="cert-name">Google Data Analytics Professional</span></div>
+            <div class="cert-row"><div class="cert-dot"></div><span class="cert-name">Oracle Cloud Data Science Professional</span></div>
+            <div class="cert-row"><div class="cert-dot"></div><span class="cert-name">Oracle Cloud Infrastructure Professional 2025</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" style="padding:5rem 3rem;border-top:1px solid var(--border)">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-label">Resume</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2rem">
+      <h2 style="font-family:'DM Serif Display',serif;font-size:2.2rem;font-weight:400;line-height:1.2">View my full<br/><em style="font-style:italic;color:var(--accent2)">resume.</em></h2>
+      <a href="Pranavi_Lokhande_Resume.pdf" download class="btn btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.72rem 1.6rem;border-radius:100px;font-size:0.85rem;font-weight:500;text-decoration:none;background:var(--accent);color:#0a0a0f;border:1px solid var(--accent);transition:background 0.2s">
+        ↓ Download PDF
+      </a>
+    </div>
+    <div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--card)">
+      <iframe src="Pranavi_Lokhande_Resume.pdf" width="100%" height="780px" style="display:block;border:none" title="Pranavi Lokhande Resume">
+        <p style="padding:2rem;color:var(--muted);text-align:center">
+          Your browser doesn't support PDF preview. 
+          <a href="Pranavi_Lokhande_Resume.pdf" download style="color:var(--accent2)">Click here to download</a>.
+        </p>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-label">Contact</p>
+    <div class="contact-inner">
+      <h2>Let's work<br/><em style="font-style:italic;color:var(--accent2)">together.</em></h2>
+      <p>Open to data science, analytics engineering, and BI roles. I'd love to connect on interesting projects, collaborations, or opportunities.</p>
+      <div class="contact-links">
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <span class="contact-val">pranulokhande7&#64;gmail&#46;com</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">University</span>
+          <span class="contact-val">lokhande&#46;pr&#64;northeastern&#46;edu</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Phone</span>
+          <span class="contact-val">+1 (617) 870-1430</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Location</span>
+          <span class="contact-val">Boston, MA 02121</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">LinkedIn</span>
+          <a class="contact-val" href="https://www.linkedin.com/in/pranavi-lokhande/" target="_blank">linkedin.com/in/pranavi-lokhande ↗</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">GitHub</span>
+          <a class="contact-val" href="https://github.com/Pranavilokhande" target="_blank">github.com/Pranavilokhande ↗</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Tableau</span>
+          <a class="contact-val" href="https://public.tableau.com/app/profile/pranavi.lokhande/vizzes" target="_blank">public.tableau.com · Pranavi Lokhande ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Pranavi Lokhande · Data Scientist · Boston, MA</p>
+  <p>Northeastern University · M.S. Data Analytics</p>
+</footer>
+
+</body>
+</html>
